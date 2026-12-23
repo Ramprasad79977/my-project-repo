@@ -1,14 +1,16 @@
-tasks = []
+import os
+import shutil
 
-def show_tasks():
-    print("\nYour Tasks:")
-    for index, task in enumerate(tasks, start=1):
-        print(f"{index}. {task}")
+folder_path = "./my_folder"
 
-def add_task(task):
-    tasks.append(task)
-    print(f"Added: '{task}'")
+for filename in os.listdir(folder_path):
+    file_path = os.path.join(folder_path, filename)
+    if os.path.isfile(file_path):
+        # Extract extension (e.g., 'pdf', 'jpg')
+        ext = filename.split('.')[-1].lower()
+        target_dir = os.path.join(folder_path, ext)
+        
+        os.makedirs(target_dir, exist_ok=True)
+        shutil.move(file_path, os.path.join(target_dir, filename))
 
-add_task("Buy groceries")
-add_task("Practice Python")
-show_tasks() 
+print("Files organized!")
