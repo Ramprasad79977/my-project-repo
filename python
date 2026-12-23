@@ -1,0 +1,14 @@
+tasks = []
+
+def show_tasks():
+    print("\nYour Tasks:")
+    for index, task in enumerate(tasks, start=1):
+        print(f"{index}. {task}")
+
+def add_task(task):
+    tasks.append(task)
+    print(f"Added: '{task}'")
+
+add_task("Buy groceries")
+add_task("Practice Python")
+show_tasks() 
